@@ -1,0 +1,276 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0f1a"/>
+      <stop offset="50%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0d1423"/>
+    </linearGradient>
+    
+    <linearGradient id="titleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="50%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+    
+    <linearGradient id="subtitleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9ca3af"/>
+      <stop offset="100%" stop-color="#6b7280"/>
+    </linearGradient>
+    
+    <linearGradient id="nodeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    
+    <linearGradient id="packetGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
+    </linearGradient>
+    
+    <linearGradient id="linkGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.3"/>
+      <stop offset="50%" stop-color="#a78bfa" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#f472b6" stop-opacity="0.3"/>
+    </linearGradient>
+    
+    <radialGradient id="glowGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.4"/>
+      <stop offset="70%" stop-color="#3b82f6" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0a0f1a" stop-opacity="0"/>
+    </radialGradient>
+    
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <filter id="textGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <!-- Path for packet animation -->
+    <path id="path1" d="M 100 140 Q 200 80 300 140 Q 400 200 500 140 Q 600 80 700 140 Q 800 200 900 140 Q 1000 80 1100 140" fill="none" stroke="none"/>
+    <path id="path2" d="M 100 180 Q 200 240 300 180 Q 400 120 500 180 Q 600 240 700 180 Q 800 120 900 180 Q 1000 240 1100 180" fill="none" stroke="none"/>
+    <path id="path3" d="M 100 100 Q 250 60 400 100 Q 550 140 700 100 Q 850 60 1000 100 Q 1150 140 1100 100" fill="none" stroke="none"/>
+    
+    <!-- Marker for packet arrow -->
+    <marker id="arrowHead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="url(#packetGradient)"/>
+    </marker>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1200" height="280" fill="url(#bgGradient)"/>
+  
+  <!-- Subtle grid pattern -->
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5" opacity="0.3"/>
+  </pattern>
+  <rect width="1200" height="280" fill="url(#grid)"/>
+  
+  <!-- Animated network nodes (cloud providers) -->
+  <!-- AWS Node -->
+  <g class="node aws-node">
+    <circle cx="150" cy="140" r="28" fill="url(#nodeGradient)" filter="url(#glow)" opacity="0.9">
+      <animate attributeName="r" values="28;32;28" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.9;1;0.9" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <text x="150" y="146" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="bold" fill="#0a0f1a">AWS</text>
+    <circle cx="150" cy="140" r="40" fill="none" stroke="url(#nodeGradient)" stroke-width="1.5" opacity="0.4">
+      <animate attributeName="r" values="40;50;40" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.4;0.1;0.4" dur="4s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  
+  <!-- Azure Node -->
+  <g class="node azure-node">
+    <circle cx="380" cy="140" r="28" fill="url(#nodeGradient)" filter="url(#glow)" opacity="0.9">
+      <animate attributeName="r" values="28;32;28" dur="3s" repeatCount="indefinite" begin="0.5s"/>
+      <animate attributeName="opacity" values="0.9;1;0.9" dur="3s" repeatCount="indefinite" begin="0.5s"/>
+    </circle>
+    <text x="380" y="146" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="bold" fill="#0a0f1a">AZURE</text>
+    <circle cx="380" cy="140" r="40" fill="none" stroke="url(#nodeGradient)" stroke-width="1.5" opacity="0.4">
+      <animate attributeName="r" values="40;50;40" dur="4s" repeatCount="indefinite" begin="0.5s"/>
+      <animate attributeName="opacity" values="0.4;0.1;0.4" dur="4s" repeatCount="indefinite" begin="0.5s"/>
+    </circle>
+  </g>
+  
+  <!-- GCP Node -->
+  <g class="node gcp-node">
+    <circle cx="610" cy="140" r="28" fill="url(#nodeGradient)" filter="url(#glow)" opacity="0.9">
+      <animate attributeName="r" values="28;32;28" dur="3s" repeatCount="indefinite" begin="1s"/>
+      <animate attributeName="opacity" values="0.9;1;0.9" dur="3s" repeatCount="indefinite" begin="1s"/>
+    </circle>
+    <text x="610" y="146" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="bold" fill="#0a0f1a">GCP</text>
+    <circle cx="610" cy="140" r="40" fill="none" stroke="url(#nodeGradient)" stroke-width="1.5" opacity="0.4">
+      <animate attributeName="r" values="40;50;40" dur="4s" repeatCount="indefinite" begin="1s"/>
+      <animate attributeName="opacity" values="0.4;0.1;0.4" dur="4s" repeatCount="indefinite" begin="1s"/>
+    </circle>
+  </g>
+  
+  <!-- Equinix Node -->
+  <g class="node eqx-node">
+    <circle cx="840" cy="140" r="28" fill="url(#nodeGradient)" filter="url(#glow)" opacity="0.9">
+      <animate attributeName="r" values="28;32;28" dur="3s" repeatCount="indefinite" begin="1.5s"/>
+      <animate attributeName="opacity" values="0.9;1;0.9" dur="3s" repeatCount="indefinite" begin="1.5s"/>
+    </circle>
+    <text x="840" y="146" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="bold" fill="#0a0f1a">EQUINIX</text>
+    <circle cx="840" cy="140" r="40" fill="none" stroke="url(#nodeGradient)" stroke-width="1.5" opacity="0.4">
+      <animate attributeName="r" values="40;50;40" dur="4s" repeatCount="indefinite" begin="1.5s"/>
+      <animate attributeName="opacity" values="0.4;0.1;0.4" dur="4s" repeatCount="indefinite" begin="1.5s"/>
+    </circle>
+  </g>
+  
+  <!-- Megaport Node -->
+  <g class="node mgp-node">
+    <circle cx="1050" cy="140" r="28" fill="url(#nodeGradient)" filter="url(#glow)" opacity="0.9">
+      <animate attributeName="r" values="28;32;28" dur="3s" repeatCount="indefinite" begin="2s"/>
+      <animate attributeName="opacity" values="0.9;1;0.9" dur="3s" repeatCount="indefinite" begin="2s"/>
+    </circle>
+    <text x="1050" y="146" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="bold" fill="#0a0f1a">MEGAPORT</text>
+    <circle cx="1050" cy="140" r="40" fill="none" stroke="url(#nodeGradient)" stroke-width="1.5" opacity="0.4">
+      <animate attributeName="r" values="40;50;40" dur="4s" repeatCount="indefinite" begin="2s"/>
+      <animate attributeName="opacity" values="0.4;0.1;0.4" dur="4s" repeatCount="indefinite" begin="2s"/>
+    </circle>
+  </g>
+  
+  <!-- Animated links between nodes (data flows) -->
+  <g class="links">
+    <path d="M 178 140 Q 279 140 352 140" fill="none" stroke="url(#linkGradient)" stroke-width="2" stroke-dasharray="10,5" opacity="0.6">
+      <animate attributeName="stroke-dashoffset" values="0;-30" dur="2s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 408 140 Q 509 140 582 140" fill="none" stroke="url(#linkGradient)" stroke-width="2" stroke-dasharray="10,5" opacity="0.6">
+      <animate attributeName="stroke-dashoffset" values="0;-30" dur="2s" repeatCount="indefinite" begin="0.3s"/>
+    </path>
+    <path d="M 638 140 Q 739 140 812 140" fill="none" stroke="url(#linkGradient)" stroke-width="2" stroke-dasharray="10,5" opacity="0.6">
+      <animate attributeName="stroke-dashoffset" values="0;-30" dur="2s" repeatCount="indefinite" begin="0.6s"/>
+    </path>
+    <path d="M 868 140 Q 959 140 1022 140" fill="none" stroke="url(#linkGradient)" stroke-width="2" stroke-dasharray="10,5" opacity="0.6">
+      <animate attributeName="stroke-dashoffset" values="0;-30" dur="2s" repeatCount="indefinite" begin="0.9s"/>
+    </path>
+  </g>
+  
+  <!-- Animated packets flowing along paths -->
+  <g class="packets">
+    <!-- Path 1 packets -->
+    <circle r="5" fill="url(#packetGradient)" filter="url(#glow)">
+      <animateMotion dur="6s" repeatCount="indefinite" rotate="auto">
+        <mpath href="#path1"/>
+      </animateMotion>
+    </circle>
+    <circle r="4" fill="url(#packetGradient)" filter="url(#glow)">
+      <animateMotion dur="6s" repeatCount="indefinite" rotate="auto" begin="2s">
+        <mpath href="#path1"/>
+      </animateMotion>
+    </circle>
+    <circle r="3" fill="url(#packetGradient)" filter="url(#glow)">
+      <animateMotion dur="6s" repeatCount="indefinite" rotate="auto" begin="4s">
+        <mpath href="#path1"/>
+      </animateMotion>
+    </circle>
+    
+    <!-- Path 2 packets -->
+    <circle r="4" fill="#f472b6" filter="url(#glow)">
+      <animateMotion dur="7s" repeatCount="indefinite" rotate="auto" begin="1s">
+        <mpath href="#path2"/>
+      </animateMotion>
+    </circle>
+    <circle r="3" fill="#f472b6" filter="url(#glow)">
+      <animateMotion dur="7s" repeatCount="indefinite" rotate="auto" begin="3.5s">
+        <mpath href="#path2"/>
+      </animateMotion>
+    </circle>
+    <circle r="5" fill="#f472b6" filter="url(#glow)">
+      <animateMotion dur="7s" repeatCount="indefinite" rotate="auto" begin="5.5s">
+        <mpath href="#path2"/>
+      </animateMotion>
+    </circle>
+    
+    <!-- Path 3 packets -->
+    <circle r="3" fill="#34d399" filter="url(#glow)">
+      <animateMotion dur="8s" repeatCount="indefinite" rotate="auto" begin="0.5s">
+        <mpath href="#path3"/>
+      </animateMotion>
+    </circle>
+    <circle r="4" fill="#34d399" filter="url(#glow)">
+      <animateMotion dur="8s" repeatCount="indefinite" rotate="auto" begin="2.5s">
+        <mpath href="#path3"/>
+      </animateMotion>
+    </circle>
+    <circle r="3" fill="#34d399" filter="url(#glow)">
+      <animateMotion dur="8s" repeatCount="indefinite" rotate="auto" begin="5s">
+        <mpath href="#path3"/>
+      </animateMotion>
+    </circle>
+  </g>
+  
+  <!-- Floating particles for atmosphere -->
+  <g class="particles">
+    <circle cx="80" cy="60" r="2" fill="#22d3ee" opacity="0.5">
+      <animate attributeName="cy" values="60;40;60" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.5;0.1;0.5" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="200" cy="30" r="1.5" fill="#a78bfa" opacity="0.4">
+      <animate attributeName="cy" values="30;15;30" dur="3.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.4;0.1;0.4" dur="3.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="320" cy="50" r="2" fill="#34d399" opacity="0.5">
+      <animate attributeName="cy" values="50;30;50" dur="5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.5;0.1;0.5" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="480" cy="25" r="1.5" fill="#f472b6" opacity="0.4">
+      <animate attributeName="cy" values="25;10;25" dur="4.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.4;0.1;0.4" dur="4.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="680" cy="55" r="2" fill="#60a5fa" opacity="0.5">
+      <animate attributeName="cy" values="55;35;55" dur="3.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.5;0.1;0.5" dur="3.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="820" cy="35" r="1.5" fill="#22d3ee" opacity="0.4">
+      <animate attributeName="cy" values="35;20;35" dur="4.2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.4;0.1;0.4" dur="4.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="980" cy="50" r="2" fill="#a78bfa" opacity="0.5">
+      <animate attributeName="cy" values="50;30;50" dur="4.7s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.5;0.1;0.5" dur="4.7s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1120" cy="25" r="1.5" fill="#34d399" opacity="0.4">
+      <animate attributeName="cy" values="25;10;25" dur="3.3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.4;0.1;0.4" dur="3.3s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  
+  <!-- Title and Subtitle - IN FOREGROUND (z-index via order) -->
+  <g class="text-content" filter="url(#textGlow)">
+    <!-- Main Title -->
+    <text x="600" y="80" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="42" font-weight="800" letter-spacing="-1" fill="url(#titleGradient)">
+      Awesome Private Network Interconnect
+    </text>
+    
+    <!-- Subtitle -->
+    <text x="600" y="120" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="400" fill="url(#subtitleGradient)">
+      Curated SaaS &amp; Open-Source for Cloud On-Ramps, Interconnect Fabrics &amp; Self-Hosted Routing
+    </text>
+    
+    <!-- Tagline -->
+    <text x="600" y="250" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500" fill="#4b5563" opacity="0.8">
+      ☁️ Multi-Cloud  •  🔗 Private Connectivity  •  📊 Cost Optimization  •  🛡️ Security  •  🔓 Open-Source Routing
+    </text>
+  </g>
+  
+  <!-- Decorative accent lines at top and bottom -->
+  <line x1="200" y1="10" x2="1000" y2="10" stroke="url(#titleGradient)" stroke-width="1.5" opacity="0.5">
+    <animate attributeName="opacity" values="0.5;0.2;0.5" dur="4s" repeatCount="indefinite"/>
+  </line>
+  <line x1="200" y1="270" x2="1000" y2="270" stroke="url(#titleGradient)" stroke-width="1.5" opacity="0.5">
+    <animate attributeName="opacity" values="0.5;0.2;0.5" dur="4s" repeatCount="indefinite" begin="2s"/>
+  </line>
+</svg>
