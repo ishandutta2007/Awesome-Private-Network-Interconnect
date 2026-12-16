@@ -42,7 +42,7 @@ The **Private Network Interconnect** market is estimated at **$15–20B ARR (202
 
 ## 🔓 Open-Source GitHub Projects
 
-| Project | Stars | Description |
+| Project | GitHub_Stars | Description |
 |---------|-------|-------------|
 | [![Istio](https://img.shields.io/github/stars/istio/istio?style=social&color=white)](https://github.com/istio/istio/stargazers) **Istio** | 38,589 ⭐ | Service mesh with ambient mesh, zero-trust networking, multi-cluster gateway — enables secure cross-cloud connectivity without traditional interconnect hardware. |
 | [![OpenWrt](https://img.shields.io/github/stars/openwrt/openwrt?style=social&color=white)](https://github.com/openwrt/openwrt/stargazers) **OpenWrt** | 29,662 ⭐ | Linux-based OS for embedded devices; widely used for DIY SD-WAN, VPN concentrator, and edge router builds in home/branch interconnect scenarios. |
@@ -56,7 +56,7 @@ The **Private Network Interconnect** market is estimated at **$15–20B ARR (202
 | [![kube-network-policies](https://img.shields.io/github/stars/kubernetes-sigs/kube-network-policies?style=social&color=white)](https://github.com/kubernetes-sigs/kube-network-policies/stargazers) **Kube Network Policies** | 85 ⭐ | SIG-Network reference implementation for Kubernetes NetworkPolicy API; baseline for cross-cluster policy enforcement. |
 | [![Maeto](https://img.shields.io/github/stars/saphalpdyl/Maeto?style=social&color=white)](https://github.com/saphalpdyl/Maeto/stargazers) **Maeto** | 10 ⭐ | Early-stage SRv6-based SD-WAN platform with PCE controller, FRR isisd, CPE agents; explores traffic-engineered paths for interconnect. |
 
-> **Sorting**: By GitHub stars (descending). Star badges link to each repo's stargazers page.
+> **Sorting**: By GitHub_Stars (descending). Stars_Badges link to each repo's stargazers page.
 >
 > **Note**: No open-source project provides physical interconnect fabric (fiber, cross-connects, cloud on-ramps). The open-source layer addresses **routing, orchestration, and policy** — SONiC/VPP for virtual router replacement, FRR for protocol stack, Cilium/Calico for Kubernetes mesh, OpenConfig/gNMI for automation.
 
